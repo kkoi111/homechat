@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="我们家">
+<meta name="theme-color" content="#b2c7da">
+<title>我们家</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+  <button class="faces" id="facesBtn" type="button" aria-label="换头像">
+    <span class="av yiyi" data-id="yiyi">衣</span><span class="av ren" data-id="ren">蓮</span><span class="av kai" data-id="kai">宝</span>
+  </button>
+  <button class="head" id="headBtn" type="button"><h1 id="title">我们家</h1><div id="status" role="status"></div></button>
+  <button class="icon" id="settingsBtn" type="button" aria-label="设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<div id="scroller"><div id="list"></div></div>
+
+<div id="msgMenu" role="menu"><button type="button" id="mmQuote" role="menuitem">引用</button><button type="button" id="mmCopy" role="menuitem">复制</button></div>
+
+<form id="composer">
+  <div id="dayTip" role="status"></div>
+  <button type="button" id="tipPill" aria-label="打开今日小结"></button>
+  <div id="replyBar"><span id="replyText"></span><button type="button" id="replyClose" aria-label="取消引用">×</button></div>
+  <div id="stkPanel" aria-label="表情包"></div>
+  <div class="row">
+    <button class="icon" id="stkBtn" type="button" aria-label="表情包" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+    </button>
+    <textarea id="input" rows="1" maxlength="4000" placeholder="说点什么…" aria-label="消息"></textarea>
+    <button id="send" type="submit">发送</button>
+  </div>
+</form>
+
+<div class="layer" id="setup">
+  <div class="card">
+    <div class="setup-faces" aria-hidden="true">
+      <span class="av yiyi" data-id="yiyi">衣</span><span class="av ren" data-id="ren">蓮</span><span class="av kai" data-id="kai">宝</span>
+    </div>
+    <h2>回家</h2>
+    <p>令牌只存在这台手机上</p>
+    <label for="baseInput">服务地址</label>
+    <input id="baseInput" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="tokenInput">你的令牌</label>
+    <input id="tokenInput" type="password" autocomplete="off" placeholder="群-衣衣 那一串">
+    <div id="setupError"></div>
+    <button class="go" id="saveSetup" type="button">进门</button>
+  </div>
+</div>
+
+<div class="layer" id="avatars">
+  <div class="card">
+    <h2>家里的设置</h2>
+    <p>只改这台手机上的显示</p>
+    <label for="roomName">群名</label>
+    <input id="roomName" maxlength="20" autocomplete="off">
+    <label>字号</label>
+    <div class="sizes" id="sizes">
+      <button type="button" data-fs="14" style="font-size:14px">小</button>
+      <button type="button" data-fs="15" style="font-size:15px">中</button>
+      <button type="button" data-fs="17" style="font-size:17px">大</button>
+    </div>
+    <div id="people"></div>
+    <button class="ghost" id="avatarsClose" type="button">好了</button>
+  </div>
+</div>
+<input type="file" id="filePick" accept="image/*" hidden>
+
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<div id="radial" aria-label="小动作"><div class="rlabel" id="rlabel"></div></div>
+
+<div class="layer" id="addStk">
+  <div class="card">
+    <h2>添加表情包</h2>
+    <img id="stkPreview" alt="预览" hidden>
+    <button class="ghost" id="stkPickBtn" type="button">选一张图</button>
+    <input type="file" id="stkFile" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+    <label for="stkName">名字（发的时候用）</label>
+    <input id="stkName" maxlength="20" autocomplete="off" placeholder="比如：偷笑">
+    <label for="stkDesc">备注（图上是什么，什么时候用）</label>
+    <textarea id="stkDesc" maxlength="200" placeholder="给蓮和小宝看的，写清楚他们才挑得准"></textarea>
+    <div id="stkError" role="status"></div>
+    <button class="go" id="stkSave" type="button">加进去</button>
+    <button class="ghost" id="stkCancel" type="button">算了</button>
+  </div>
+</div>
+
+<script src="core.js?v=3" defer></script>
+<script src="stickers.js?v=3" defer></script>
+<script src="actions.js?v=3" defer></script>
+<script src="daytip.js?v=3" defer></script>
+<script src="celebrate.js?v=3" defer></script>
+<script src="chat.js?v=3" defer></script>
+<script src="main.js?v=3" defer></script>
+</body>
+</html>
